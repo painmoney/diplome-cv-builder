@@ -2,7 +2,7 @@ import { Alert, Box, Button, Container, Stack, Typography } from "@mui/material"
 import TelegramIcon from "@mui/icons-material/Telegram";
 import MailOutlineIcon from "@mui/icons-material/MailOutline";
 import ClassicTemplate from "../components/templates/ClassicTemplate";
-import { publicResume, publicResumeApproved } from "../data/publicResume";
+import { publicResume, publicResumeApproved, publicResumeAvailability, publicResumeCertificate } from "../data/publicResume";
 
 export default function PublicResume() {
   const isLocalDraft = import.meta.env.DEV;
@@ -24,7 +24,7 @@ export default function PublicResume() {
           <Button component="a" variant="contained" href="/cv/manual-qa.pdf" download="Matvey_Prokofyev_Junior_QA.pdf">Скачать PDF</Button>
         </Stack>
         {!publicResumeApproved && <Alert severity="info" sx={{ mb: 2 }}>Локальный черновик для согласования. Публикация отключена.</Alert>}
-        <Typography variant="body2" sx={{ mb: 2 }}>Тольятти · Постоянная работа · Офис, удалённо или гибрид</Typography>
+        <Typography variant="body2" sx={{ mb: 2 }}>{publicResumeAvailability}</Typography>
         <Box sx={{
           bgcolor: "#fff", border: "1px solid #dce3eb", borderRadius: 2,
           "& > *": { width: "100% !important", minHeight: "auto !important", p: { xs: "24px !important", sm: "48px !important" }, borderRadius: 2 },
@@ -48,10 +48,10 @@ export default function PublicResume() {
           </Typography>
           <Stack direction={{ xs: "column", sm: "row" }} spacing={{ xs: 1.5, sm: 3 }} sx={{ alignItems: { xs: "flex-start", sm: "center" }, flexWrap: "wrap" }} useFlexGap>
             <Box>
-              <Typography sx={{ fontSize: "14px", fontWeight: 600 }}>Ручное тестирование с VK Testers</Typography>
-              <Typography variant="body2" sx={{ mt: 0.5, color: "#52627a" }}>VK Education · 2026 · 16 занятий</Typography>
+              <Typography sx={{ fontSize: "14px", fontWeight: 600 }}>{publicResumeCertificate.title}</Typography>
+              <Typography variant="body2" sx={{ mt: 0.5, color: "#52627a" }}>{publicResumeCertificate.details}</Typography>
             </Box>
-            <Button component="a" href="/cv/certificates/vk-testers-manual-testing.pdf" target="_blank" rel="noopener noreferrer" variant="outlined" sx={{
+            <Button component="a" href={publicResumeCertificate.url} target="_blank" rel="noopener noreferrer" variant="outlined" sx={{
               color: "#24364b", borderColor: "#cbd5e1", borderRadius: 2, px: 2, py: 1.25, textTransform: "none", flexShrink: 0,
               "&:hover": { borderColor: "#94a3b8", bgcolor: "#f8fafc" },
             }}>Открыть сертификат · PDF ↗</Button>

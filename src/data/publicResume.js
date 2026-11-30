@@ -1,6 +1,13 @@
 // Static, explicitly reviewed content only. Never load a private resume by ID here.
-// The owner approved this text and its public contacts on 2026-10-22.
 export const publicResumeApproved = true;
+
+export const publicResumeAvailability = "Тольятти · Открыт к стажировкам и позициям Junior QA · Удалённо, офис или гибрид";
+
+export const publicResumeCertificate = {
+  title: "Ручное тестирование с VK Testers",
+  details: "VK Education · 2026 · 16 занятий",
+  url: "https://cv-builder-qa.vercel.app/cv/certificates/vk-testers-manual-testing.pdf",
+};
 
 export const publicResume = {
   template: "classic",
@@ -9,7 +16,7 @@ export const publicResume = {
     name: "Прокофьев Матвей Михайлович",
     photo: "/cv/matvey-prokofyev.jpg",
     avatarShape: "square",
-    about: "Junior QA Engineer / Инженер по тестированию. Начинающий специалист с высшим профильным IT-образованием и самостоятельной практикой тестирования веб-приложений. Проверяю пользовательские сценарии, готовлю тестовую документацию, изучаю HTTP, REST API и SQL. Разработал дипломный CV Builder на React и Supabase/PostgreSQL. Ищу первую работу в QA с дальнейшим развитием в автоматизацию.",
+    about: "Junior QA Engineer с профильным высшим образованием. Тестирую веб-приложения, составляю чек-листы, тест-кейсы и баг-репорты. Проверяю REST API в Postman, использую DevTools для анализа запросов и SQL для сверки данных. Ищу первую работу в ручном тестировании.",
     email: "prokofievm1@yandex.ru",
     phone: "",
     telegram: "@painhood",
@@ -22,6 +29,8 @@ export const publicResume = {
     "HTTP, REST API, JSON, клиент-серверная архитектура",
     "Postman, Swagger/OpenAPI, Chrome DevTools",
     "SQL, PostgreSQL",
+    "Теория тестирования: регрессионное тестирование, smoke и sanity",
+    "Базовые знания: WebSocket и Charles Proxy",
     "Базовые знания: Git, Linux, Agile и Scrum",
     "Английский: B1",
   ],
@@ -43,8 +52,8 @@ export const publicResume = {
     ],
   }, {
     id: "cv-builder",
-    name: "CV Builder — дипломный проект и тестирование",
-    description: "Разработка: React, JavaScript, Supabase/PostgreSQL; авторизация, CRUD резюме, пять шаблонов, предпросмотр и экспорт. Защита доступа — Supabase Auth и RLS; в репозитории настроены CI и технические тесты.\nПодготовлены чек-лист на 55 проверок и 17 тест-кейсов. Проведены проверки интерфейса и REST API, подготовлена коллекция Postman, выполнены SQL-запросы. Обнаружен и зарегистрирован дефект мобильного предпросмотра. Результаты и доказательства представлены в QA-портфолио.",
+    name: "CV Builder — QA-практика на дипломном проекте",
+    description: "Проверил в Postman авторизацию, чтение резюме, обработку неверного UUID и разграничение доступа между двумя пользователями. В портфолио собраны чек-лист на 55 проверок, 17 тест-кейсов, коллекция Postman из 19 запросов и четыре SQL-запроса с результатами. Описан дефект мобильного предпросмотра.",
     link: "https://github.com/painmoney/diplome-cv-builder/tree/chore/qa-staging-setup",
     links: [
       { label: "Исходный код CV Builder", url: "https://github.com/painmoney/diplome-cv-builder/tree/chore/qa-staging-setup" },
